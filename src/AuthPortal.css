@@ -562,3 +562,46 @@ a:focus-visible {
     animation: none !important;
   }
 }
+
+/* NIVESH — More visible ambient motion */
+
+.portal-background::before {
+  animation: emeraldDrift 12s ease-in-out infinite alternate !important;
+  filter: blur(42px);
+}
+
+.portal-background::after {
+  opacity: 0.58;
+  animation: particleFloat 15s linear infinite !important;
+}
+
+.portal-glow {
+  opacity: 0.42;
+  animation-duration: 9s !important;
+}
+
+.portal-grid {
+  animation-duration: 10s !important;
+}
+
+@keyframes emeraldDrift {
+  0% {
+    transform: translate3d(-5%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(1.04);
+  }
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-90px, -120px, 0);
+  }
+}
+
