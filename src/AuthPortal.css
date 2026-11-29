@@ -605,3 +605,55 @@ a:focus-visible {
   }
 }
 
+/* NIVESH — Faster ambient motion */
+
+.portal-background::before {
+  animation: emeraldDriftFast 5s ease-in-out infinite alternate !important;
+  filter: blur(48px);
+}
+
+.portal-background::after {
+  opacity: 0.68;
+  animation: particleFloatFast 6s linear infinite !important;
+}
+
+.portal-glow {
+  opacity: 0.48;
+  animation-duration: 5.5s !important;
+}
+
+.portal-grid {
+  animation-duration: 6s !important;
+}
+
+@keyframes emeraldDriftFast {
+  0% {
+    transform: translate3d(-9%, -5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.16);
+  }
+  100% {
+    transform: translate3d(-5%, 9%, 0) scale(1.05);
+  }
+}
+
+@keyframes particleFloatFast {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-180px, -210px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-background::before,
+  .portal-background::after,
+  .portal-grid,
+  .portal-glow {
+    animation: none !important;
+  }
+}
+
+
