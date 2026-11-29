@@ -481,3 +481,84 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* NIVESH — Premium zero-cost motion atmosphere */
+
+.portal-background::before,
+.portal-background::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.portal-background::before {
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(39,139,94,.28), transparent 34%),
+    radial-gradient(ellipse at 78% 62%, rgba(194,151,70,.16), transparent 32%),
+    radial-gradient(ellipse at 52% 92%, rgba(20,91,67,.22), transparent 38%);
+  filter: blur(32px);
+  animation: emeraldDrift 22s ease-in-out infinite alternate;
+}
+
+.portal-background::after {
+  inset: 0;
+  opacity: .42;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(238,205,128,.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 73% 18%, rgba(238,205,128,.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 72%, rgba(238,205,128,.55) 0 1px, transparent 2.4px),
+    radial-gradient(circle at 28% 82%, rgba(238,205,128,.45) 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 46%, rgba(238,205,128,.35) 0 1px, transparent 2px);
+  background-size: 280px 280px, 360px 360px, 320px 320px, 420px 420px, 240px 240px;
+  animation: particleFloat 28s linear infinite;
+}
+
+.portal-grid {
+  animation: gridBreathe 14s ease-in-out infinite alternate;
+}
+
+.portal-orbit {
+  box-shadow:
+    0 0 45px rgba(214,180,106,.025),
+    inset 0 0 45px rgba(214,180,106,.018);
+}
+
+.auth-portal.light .portal-background {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(94,157,125,.18), transparent 58%),
+    linear-gradient(135deg, #edf4ec, #f7f4e9 58%, #e8f0e9);
+}
+
+.auth-portal.light .portal-background::before {
+  opacity: .62;
+}
+
+.auth-portal.light .portal-background::after {
+  opacity: .2;
+}
+
+@keyframes emeraldDrift {
+  0% { transform: translate3d(-2%,-1%,0) scale(1); }
+  50% { transform: translate3d(2%,2%,0) scale(1.06); }
+  100% { transform: translate3d(-1%,3%,0) scale(1.02); }
+}
+
+@keyframes particleFloat {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-34px,-52px,0); }
+}
+
+@keyframes gridBreathe {
+  from { opacity: .07; transform: scale(1); }
+  to { opacity: .15; transform: scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-background::before,
+  .portal-background::after,
+  .portal-grid {
+    animation: none !important;
+  }
+}
