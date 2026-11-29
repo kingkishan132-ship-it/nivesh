@@ -656,4 +656,66 @@ a:focus-visible {
   }
 }
 
+/* NIVESH — Dedicated light-mode motion */
+
+.auth-portal.light .portal-background::before {
+  background:
+    radial-gradient(
+      ellipse at 18% 25%,
+      rgba(35, 145, 96, 0.38),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 78% 65%,
+      rgba(190, 143, 49, 0.30),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 48% 90%,
+      rgba(55, 125, 91, 0.30),
+      transparent 42%
+    );
+
+  filter: blur(38px);
+  opacity: 0.9;
+  animation: lightEmeraldFlow 4.5s ease-in-out infinite alternate !important;
+}
+
+.auth-portal.light .portal-background::after {
+  opacity: 0.58 !important;
+  animation: lightGoldParticles 4s linear infinite !important;
+}
+
+.auth-portal.light .portal-glow {
+  opacity: 0.42;
+  animation-duration: 5s !important;
+}
+
+@keyframes lightEmeraldFlow {
+  0% {
+    transform: translate3d(-10%, -5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, 7%, 0) scale(1.17);
+  }
+  100% {
+    transform: translate3d(-6%, 10%, 0) scale(1.05);
+  }
+}
+
+@keyframes lightGoldParticles {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-160px, -190px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-portal.light .portal-background::before,
+  .auth-portal.light .portal-background::after {
+    animation: none !important;
+  }
+}
 
